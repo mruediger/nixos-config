@@ -42,8 +42,9 @@
 
   services.resolved = {
     enable = true;
+    dnssec = "allow-downgrade";      # "true" strictly breaks captive portals
+    dnsovertls = "opportunistic";    # "true" blocks standard port 53 DNS fallback
     settings.Resolve = {
-      DNSSEC = "true";
       FallbackDNS = [
         "1.1.1.1"
         "2606:4700:4700::1111"
