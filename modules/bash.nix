@@ -63,6 +63,7 @@
 
     shellAliases = {
       gparted = "sudo -E gparted";
+      watch = "watch ";
     };
 
     initExtra = ''
