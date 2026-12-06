@@ -31,6 +31,10 @@
     pluto #detect deprecated apis
     kubent #detect deprecated apis
     k9s
+    unstable.cri-tools
+    unstable.kind
+    unstable.cilium-cli
+    unstable.kubernetes-helm
 
     vault
     packer
@@ -40,6 +44,10 @@
     conftest
     openssl
     awscli2
+
+    tcpdump
+    termshark
+    wireshark
   ];
 
   programs.bash.shellAliases = {
