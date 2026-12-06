@@ -30,6 +30,14 @@
       enable = true;
       enableOnBoot = false;
       storageDriver = "btrfs";
+      daemon.settings = {
+        "default-address-pools" = [
+          {
+            "base" = "10.200.0.0/16";
+            "size" = 24;
+          }
+        ];
+      };
     };
 
     containerd = {
