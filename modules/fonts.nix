@@ -11,6 +11,7 @@
       nerd-fonts.iosevka
       nerd-fonts.fira-code
       nerd-fonts.roboto-mono
+      nerd-fonts.jetbrains-mono
       cantarell-fonts
       font-awesome
       inconsolata
@@ -23,13 +24,14 @@
       roboto-mono
       monaspace
       fira-code
+      inter
     ];
 
     fontconfig = {
       defaultFonts = {
         serif     = [ "Noto Serif" "Noto Color Emoji" ];
-        sansSerif = [ "Roboto" "Noto Color Emoji" ];
-        monospace = [ "FiraCode" "Noto Color Emoji" ];
+        sansSerif = [ "Inter" "Roboto" "Noto Color Emoji" ];
+        monospace = [ "JetBrainsMono Nerd Font" "Fira Code" "Noto Color Emoji" ];
         emoji     = [ "Noto Color Emoji" ];
       };
       antialias = true;
@@ -37,7 +39,10 @@
         enable = true;
         style = "slight";
       };
-      subpixel.rgba = "rgb";
+      subpixel = {
+        rgba = "rgb";
+        lcdfilter = "default";
+      };
     };
   };
 }

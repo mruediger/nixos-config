@@ -24,38 +24,66 @@ in
     nyxt
     kdePackages.okular
     playerctl
+    xrdb
   ];
 
   home-manager.sharedModules = [
     ({ config, ... }: {
       home.pointerCursor = {
-        name = "Paper";
-        package = pkgs.paper-icon-theme;
+        name = "Bibata-Modern-Classic";
+        package = pkgs.bibata-cursors;
+        size = 24;
         gtk.enable = true;
       };
 
       gtk = {
         enable = true;
         font = {
-          name = "Roboto";
+          name = "Inter";
           size = 11;
         };
         theme = {
-          name = "Paper";
-          package = pkgs.paper-gtk-theme;
+          name = "Gruvbox-Dark";
+          package = pkgs.gruvbox-gtk-theme;
         };
 
         iconTheme = {
-          name = "Paper";
-          package = pkgs.paper-icon-theme;
+          name = "Gruvbox-Plus-Dark";
+          package = pkgs.gruvbox-plus-icons;
         };
 
         cursorTheme = {
-          name = "Paper";
-          package = pkgs.paper-icon-theme;
+          name = "Bibata-Modern-Classic";
+          package = pkgs.bibata-cursors;
+          size = 24;
+        };
+
+        gtk3.extraConfig = {
+          gtk-xft-antialias = 1;
+          gtk-xft-hinting = 1;
+          gtk-xft-hintstyle = "hintslight";
+          gtk-xft-rgba = "rgb";
+        };
+
+        gtk4.extraConfig = {
+          gtk-xft-antialias = 1;
+          gtk-xft-hinting = 1;
+          gtk-xft-hintstyle = "hintslight";
+          gtk-xft-rgba = "rgb";
         };
 
         gtk4.theme = config.gtk.theme;
+      };
+
+      dconf.settings = {
+        "org/gnome/desktop/interface" = {
+          font-antialiasing = "rgba";
+          font-hinting = "slight";
+          font-name = "Inter 11";
+          document-font-name = "Inter 11";
+          monospace-font-name = "JetBrainsMono Nerd Font 10";
+          color-scheme = "prefer-dark";
+        };
       };
 
       qt = {
@@ -71,7 +99,7 @@ in
         };
         settings.mainBar = {
           position = "top";
-          height = 25;
+          height = 28;
           modules-left = [ "sway/workspaces"  "sway/mode" ];
           modules-center = [ "sway/window" ];
           modules-right = [ "pulseaudio" "backlight" "network" "battery" "clock" "sway/language" "tray" ];
@@ -136,52 +164,96 @@ in
         * {
             border: none;
             border-radius: 0;
-            font-family: RobotoMono Nerd Font;
-            font-size: 14px;
+            font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
             min-height: 0;
         }
 
         window#waybar {
-            background: ${theme.background};
-            border-bottom: 3px solid ${theme.foreground};
-            color: ${theme.bright.white};
+            background-color: ${theme.background};
+            border-bottom: 2px solid ${theme.normal.black};
+            color: ${theme.foreground};
+        }
+
+        #workspaces {
+            margin: 2px 4px;
         }
 
         #workspaces button {
-            padding: 0 5px;
+            padding: 0 8px;
+            margin: 0 2px;
             background: transparent;
             color: ${theme.bright.white};
-            border-bottom: 3px solid transparent;
+            border-radius: 6px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        #workspaces button:hover {
+            background: ${theme.normal.black};
         }
 
         #workspaces button.focused {
-            background: ${theme.bright.orange};
-            border-bottom: 3px solid ${theme.bright.orange};
+            background-color: ${theme.bright.orange};
+            color: ${theme.background};
+            font-weight: bold;
         }
 
-        #mode, #clock, #battery {
-            padding: 0 10px;
-            margin: 0 5px;
+        #workspaces button.urgent {
+            background-color: ${theme.normal.red};
+            color: ${theme.bright.white};
+        }
+
+        #mode, #clock, #battery, #pulseaudio, #network, #backlight, #tray, #language {
+            padding: 2px 10px;
+            margin: 3px 3px;
+            border-radius: 6px;
+            background-color: ${theme.normal.black};
+            color: ${theme.foreground};
         }
 
         #mode {
-            background: ${theme.normal.red};
-            border-bottom: 3px solid ${theme.bright.white};
+            background-color: ${theme.normal.red};
+            color: ${theme.bright.white};
+            font-weight: bold;
+        }
+
+        #window {
+            color: ${theme.bright.gray};
+            font-weight: 500;
+            padding: 0 10px;
         }
 
         #clock {
             background-color: ${theme.bright.orange};
-            color: ${theme.bright.white};
+            color: ${theme.background};
+            font-weight: bold;
         }
 
         #battery {
-            background-color: ${theme.bright.white};
-            color: ${theme.background};
+            background-color: ${theme.normal.black};
+            color: ${theme.foreground};
         }
 
         #battery.charging {
-            color: ${theme.background};
             background-color: ${theme.normal.green};
+            color: ${theme.background};
+            font-weight: bold;
+        }
+
+        #battery.warning:not(.charging) {
+            background-color: ${theme.bright.yellow};
+            color: ${theme.background};
+        }
+
+        #battery.critical:not(.charging) {
+            background-color: ${theme.normal.red};
+            color: ${theme.bright.white};
+            animation-name: blink;
+            animation-duration: 0.5s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
         }
 
         @keyframes blink {
@@ -190,27 +262,7 @@ in
                 color: ${theme.background};
             }
         }
-
-        #idle_inhibitor, #pulseaudio, #custom-openvpn, #network, #cpu, #memory, #temperature, #backlight, #battery, #clock, #tray {
-             padding: 0 6px;
-             margin: 0 3px;
-        }
-
-        #battery.warning:not(.charging) {
-            background: ${theme.normal.red};
-            color: ${theme.bright.white};
-        }
-
-        #battery.critical:not(.charging) {
-            background: ${theme.normal.red};
-            color: ${theme.bright.white};
-            animation-name: blink;
-            animation-duration: 0.5s;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-                '';
+        '';
       };
 
       services.mako = {
@@ -226,8 +278,8 @@ in
         enable = true;
         settings = {
           main = {
-            font = "FiraCode Nerd Font:size=11";
-            dpi-aware = "no";
+            font = "JetBrainsMono Nerd Font:size=11";
+            dpi-aware = "yes";
             term =  "xterm-256color";
           };
           colors-dark = {
@@ -258,12 +310,27 @@ in
         settings = {
           main = {
             terminal = "${pkgs.foot}/bin/foot";
-            dpi-aware = "no";
+            font = "Inter:size=11";
+            dpi-aware = "yes";
             layer = "overlay";
+            width = 35;
+            lines = 10;
+            horizontal-pad = 20;
+            vertical-pad = 14;
+            inner-pad = 8;
+          };
+          border = {
+            width = 2;
+            radius = 10;
           };
           colors = {
-            background = "ebdbb2ff";
-            text = "282828ff";
+            background = "${stripHash theme.background}f5";
+            text = "${stripHash theme.foreground}ff";
+            match = "${stripHash theme.bright.orange}ff";
+            selection = "${stripHash theme.normal.black}ff";
+            selection-text = "${stripHash theme.bright.white}ff";
+            selection-match = "${stripHash theme.bright.yellow}ff";
+            border = "${stripHash theme.bright.orange}ff";
           };
         };
       };
@@ -302,11 +369,29 @@ in
           {
             terminal = "${pkgs.foot}/bin/foot";
             fonts = {
-              names = [ "Roboto Nerd Font" ];
+              names = [ "Inter" "JetBrainsMono Nerd Font" ];
               size = 10.0;
             };
 
+            gaps = {
+              inner = 5;
+              outer = 3;
+              smartGaps = true;
+              smartBorders = "on";
+            };
+
+            startup = [
+              {
+                command = "echo 'Xft.antialias: 1\\nXft.hinting: 1\\nXft.hintstyle: hintslight\\nXft.rgba: rgb\\nXft.lcdfilter: lcddefault' | ${pkgs.xrdb}/bin/xrdb -merge";
+                always = true;
+              }
+            ];
+
             output = {
+              "*" = {
+                subpixel = "rgb";
+                scale_filter = "linear";
+              };
               DP-2 = {
                 bg = "${../wallpapers/retro_gruvbox_linux_wallpaper.svg} fill";
               };
