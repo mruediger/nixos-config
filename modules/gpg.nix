@@ -37,6 +37,7 @@
           { source = ../gpg/josephine.asc; trust = "ultimate"; }
           { source = ../gpg/mruediger.asc; trust = "ultimate"; }
           { source = ../gpg/yubikey.asc; trust = "ultimate"; }
+          { source = ../gpg/yubikey-small.asc; trust = "ultimate"; }
         ];
       };
 
