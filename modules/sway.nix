@@ -481,6 +481,9 @@ in
                 "${mod}+Alt+s" = "exec slurp | grim -g - ${config.xdg.userDirs.pictures}/$(date +'%Y-%m-%d-%H%M%S_grim.png')";
 
                 "${mod}+e" = "exec ${emacs-version}/bin/emacsclient --create-frame";
+
+                "${mod}+F5" = "output HDMI-A-1 toggle";
+                "${mod}+F6" = "output DP-2 toggle";
               };
           };
       };
