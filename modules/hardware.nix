@@ -17,7 +17,9 @@
       efi.canTouchEfiVariables = true;
     };
     kernel.sysctl = {
-      "vm.swappiness" = 90;
+      # Lowered from 90: less eager swapping during gameplay/background load.
+      # Doesn't affect the hibernate/resume setup, only swap pressure behavior.
+      "vm.swappiness" = 25;
     };
   };
 
