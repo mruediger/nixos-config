@@ -20,7 +20,14 @@
     vdpauinfo
     gamemode
     mangohud
+    lact
   ];
+
+  # GPU monitoring/overclocking/power-limit GUI for the AMD card.
+  # For actual overclocking headroom beyond stock limits, also set
+  # hardware.amdgpu.overdrive.enable = true; (left off by default, since it
+  # can push past AMD's validated power/voltage range).
+  services.lact.enable = true;
 
   programs.steam = {
     enable = true;
