@@ -394,6 +394,10 @@ in
               };
               DP-2 = {
                 bg = "${../wallpapers/retro_gruvbox_linux_wallpaper.svg} fill";
+                adaptive_sync = "on";
+              };
+              HDMI-A-1 = {
+                adaptive_sync = "on"; # currently the active gaming monitor connection
               };
               DP-1 = {
                 pos = "0 0";
