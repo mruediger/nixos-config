@@ -19,7 +19,7 @@
         };
       };
     };
-    kernelModules = [ "kvm-amd" ];
+    kernelModules = [ "kvm-amd" "ntsync" ]; # ntsync speeds up Wine/Proton sync primitives (helps stutter in UE-based games)
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "amd_3d_vcache.x3d_mode=cache" # AMD V-Cache https://wiki.cachyos.org/configuration/general_system_tweaks/#amd-3d-v-cache-optimizer
