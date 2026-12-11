@@ -26,7 +26,7 @@
     ];
   };
 
-  outputs =  { self, nixpkgs, nixpkgs-unstable, emacs-overlay, home-manager, nixpkgs-hardware,  ... }@inputs:
+  outputs =  { self, nixpkgs, nixpkgs-unstable, emacs-overlay, home-manager, nixpkgs-hardware, ... }@inputs:
     let
       system = "x86_64-linux";
 
