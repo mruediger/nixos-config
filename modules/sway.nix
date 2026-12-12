@@ -392,9 +392,9 @@ in
               "*" = {
                 subpixel = "rgb";
                 scale_filter = "linear";
+                bg = "${../wallpapers/retro_gruvbox_linux_wallpaper.svg} fill";
               };
               DP-2 = {
-                bg = "${../wallpapers/retro_gruvbox_linux_wallpaper.svg} fill";
                 adaptive_sync = "on";
               };
               HDMI-A-1 = {
@@ -405,7 +405,6 @@ in
               };
               eDP-1 = {
                 pos = "0 1080";
-                bg = "${../wallpapers/retro_gruvbox_linux_wallpaper.svg} stretch";
               };
             };
 
