@@ -1,6 +1,16 @@
 { pkgs, ... }:
+let
+  # nixpkgs's cargo-setup-hook forces LIBGIT2_NO_VENDOR=1, but the libgit2-sys
+  # version ripasso-cursive is pinned to (1.8.1) rejects nixpkgs's libgit2 (1.9.7).
+  # Force it to vendor/build its own bundled libgit2 instead, like amp does.
+  ripasso-cursive = pkgs.ripasso-cursive.overrideAttrs (old: {
+    preBuild = (old.preBuild or "") + ''
+      export LIBGIT2_NO_VENDOR=0
+    '';
+  });
+in
 {
-  services.dbus.packages = [ pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gcr_3 ];
 
   security.tpm2 = {
     enable = true;
@@ -13,8 +23,7 @@
     gnupg
     gopass
     gopass-jsonapi
-    ripasso-cursive
-  ];
+  ] ++ [ ripasso-cursive ];
 
   programs.browserpass.enable = true;
 

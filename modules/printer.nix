@@ -65,7 +65,6 @@
 
   environment.systemPackages = with pkgs; [
     simple-scan
-    xsane
     inkscape
   ];
 

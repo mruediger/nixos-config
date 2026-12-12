@@ -30,11 +30,12 @@
 
   services.avahi = {
     enable = true;
-    ipv6 = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      userServices = true;
+    settings.server.use-ipv6 = true;
+    settings.publish = {
+      "disable-publishing" = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
     };
   };
 
@@ -48,9 +49,9 @@
 
   services.resolved = {
     enable = true;
-    dnssec = "allow-downgrade";      # "true" strictly breaks captive portals
-    dnsovertls = "opportunistic";    # "true" blocks standard port 53 DNS fallback
     settings.Resolve = {
+      DNSSEC = "allow-downgrade";      # "true" strictly breaks captive portals
+      DNSOverTLS = "opportunistic";    # "true" blocks standard port 53 DNS fallback
       FallbackDNS = [
         "1.1.1.1"
         "2606:4700:4700::1111"

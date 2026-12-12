@@ -30,6 +30,7 @@ in
   home-manager.sharedModules = [
     ({ config, ... }: {
       home.pointerCursor = {
+        enable = true;
         name = "Bibata-Modern-Classic";
         package = pkgs.bibata-cursors;
         size = 24;
@@ -88,7 +89,7 @@ in
 
       qt = {
         enable = true;
-        platformTheme.name = "gtk";
+        platformTheme.name = "gtk3";
       };
 
       programs.waybar = {

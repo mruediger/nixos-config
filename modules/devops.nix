@@ -9,7 +9,7 @@
     (google-cloud-sdk.withExtraComponents [
       google-cloud-sdk.components.gke-gcloud-auth-plugin
       google-cloud-sdk.components.config-connector
-      google-cloud-sdk.components.cloud_sql_proxy
+      google-cloud-sdk.components.cloud-sql-proxy
     ])
     google-cloud-sql-proxy
     gnumake

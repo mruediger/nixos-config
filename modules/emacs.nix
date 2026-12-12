@@ -5,12 +5,12 @@
       (epkgs: [ epkgs.treesit-grammars.with-all-grammars ]))
 
     mermaid-cli
-    silver-searcher # for ag.el
+    silver-searcher-ng # for ag.el
     ledger
     hledger
     beancount_2
     fava
-    (aspellWithDicts ( dicts: with dicts; [ en en-computers en-science de ]))
+    (aspellWithDicts ( dicts: with dicts; [ en de ]))
     multimarkdown
     (rWrapper.override { packages = with rPackages; [ ggplot2 ]; })
 
