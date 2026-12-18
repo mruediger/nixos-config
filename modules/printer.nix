@@ -3,6 +3,10 @@
   services.printing = {
     enable = true;
     startWhenNeeded = true;
+    # All printers are USB-attached and declared below. cups-browsed (enabled by
+    # default with avahi) would add a duplicate "<name>_NNNNNN" queue for the
+    # HP M148dw, which also announces itself over the network via mDNS.
+    browsed.enable = false;
     drivers = with pkgs; [
       gutenprint
       hplip
