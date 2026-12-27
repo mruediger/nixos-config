@@ -280,7 +280,7 @@ in
         settings = {
           main = {
             font = "JetBrainsMono Nerd Font:size=11";
-            dpi-aware = "yes";
+            dpi-aware = "no";
             term =  "xterm-256color";
           };
           colors-dark = {
@@ -312,7 +312,7 @@ in
           main = {
             terminal = "${pkgs.foot}/bin/foot";
             font = "Inter:size=11";
-            dpi-aware = "yes";
+            dpi-aware = "no";
             layer = "overlay";
             width = 35;
             lines = 10;
