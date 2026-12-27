@@ -26,6 +26,7 @@ in
     gimp
     onlyoffice-desktopeditors
     libreoffice
+    discord
   ];
 
   programs.firefox = {
